@@ -1,3 +1,3 @@
 Welcome to the geowrangler wiki!
 
-* DeveloperNotes
+* [Developer Notes](devnotes.md)
