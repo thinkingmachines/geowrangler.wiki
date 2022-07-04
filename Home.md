@@ -1,6 +1,6 @@
 # Geowrangler Wiki
 > Welcome to the geowrangler wiki!
  
- * DeveloperNotes
+ * [Developer Notes](https://github.com/thinkingmachines/geowrangler/wiki/DeveloperNotes)
 
 
