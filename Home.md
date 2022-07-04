@@ -1,6 +1,6 @@
 # Geowrangler Wiki
 > Welcome to the geowrangler wiki!
+ 
+ * DeveloperNotes
 
-The following pages are available:
 
-* [Developer Notes](devnotes.md)
