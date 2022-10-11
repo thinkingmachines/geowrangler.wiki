@@ -74,7 +74,7 @@ This will not only check if the tests are passing and if the code coverage is gr
 
 * The project also has several automated CI/CD pipelines enabled (see the `.github/workflows` folder):
    - `pre-commit.yml` which checks if code being merged to master passes the formatting (black,isort,flake8) standards for both the module and notebook code
-   - `pytest.yml` which if the code being merged to master has passing unit tests and a code coverage greater than 80 percent
+   - `pytest.yml` which checks if the code being merged to master has passing unit tests and a code coverage greater than 80 percent
    
    - `deploy-pages-on-merge.yml` which creates the final version of the documentation and publishes it to geowrangler's documentation site ([geowrangler.thinkingmachin.es](https://geowrangler.thinkingmachin.es))
 
