@@ -51,14 +51,14 @@ This creates the possibility of creating module code directly (without a matchin
    - isort
    - flake8
 
-* These standards apply to both code in the notebooks as well as the geowrangler module code that is automatically generated from the notebooks included in the package.These standards are enforced by the use of the pre-commit and nbqa packages and ensures that any code (or notebook) must pass the standards before being allowed to be committed to the project repo.  
+* These standards apply to both code in the notebooks as well as the geowrangler module code that is automatically generated from the notebooks included in the package.These standards are enforced by the use of the `pre-commit` and `nbqa` packages and ensures that any code (or notebook) must pass the standards before being allowed to be committed to the project repo.  
    - the checking as well as the reformatting can be triggered manually by running the following command:
    ```
    poetry run pre-commit run -a
    ```
 
-* However, as the current version of nbdev doesn't support the generation of black compliant code, the project uses a [fork of the nbdev project](https://github.com/butchland/nbdev/tree/add-black-format) (maintained by one of geowrangler's maintainers) that allows it to do so. 
-> Note: the [next version of nbdev](https://nbprocess.fast.ai) (to be released end of July 2022) will support black formatting out of the box and remove the requirement to maintain the fork.
+* However, as the geowrangler hasn't upgraded to the latest version of nbdev the project uses a [fork of the nbdev project](https://github.com/butchland/nbdev/tree/add-black-format) (maintained by one of geowrangler's maintainers) that allows it to check black formatting. 
+> Note: the [latest version of nbdev](https://nbdev.fast.ai) (released August 2022) supports black formatting out of the box and will remove the requirement to maintain the fork once the project upgrades to the latest version of nbdev.
    - The rationale for making nbdev support black compliance is so that we can run the `nbdev_diff_nbs` command, which checks if the module code is in sync with notebook code it was sourced from and will output the diff if they are not in sync. 
    - In the future, we might make this an automated check to make sure that the notebook code and module code are always in sync.
 
@@ -75,8 +75,8 @@ This will not only check if the tests are passing and if the code coverage is gr
 * The project also has several automated CI/CD pipelines enabled (see the `.github/workflows` folder):
    - `pre-commit.yml` which checks if code being merged to master passes the formatting (black,isort,flake8) standards for both the module and notebook code
    - `pytest.yml` which if the code being merged to master has passing unit tests and a code coverage greater than 80 percent
-   - `firebase-hosting-pull-request.yml` which creates a preview version of the documentation site upon the creation of a pull request. This makes easy to check that the features being added or updated in the pull request match the proposed documentation (as well as allowing for visual checks to make sure the updated documentation is up to snuff)
-   - `firebase-hosting-merge.yml` which creates the final version of the documentation and publishes it to geowrangler's documentation site (currently [geowrangler.web.app](https://geowrangler.web.app))
+   
+   - `deploy-pages-on-merge.yml` which creates the final version of the documentation and publishes it to geowrangler's documentation site ([geowrangler.thinkingmachin.es](https://geowrangler.thinkingmachin.es))
 
 ## The Documentation site
 
