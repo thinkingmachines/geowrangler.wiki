@@ -24,11 +24,11 @@ This creates the possibility of creating module code directly (without a matchin
 
 * We also want to encourage exploration of the geowrangler package by providing an `Open in Colab` button for all the jupyter notebooks (especially the tutorials).
    - This will automatically load the notebook from the github repo into Colab using a simple conversion recipe: for any url in the github repo pointing to a notebook (e.g. [`https://github.com/thinkingmachines/geowrangler/blob/master/notebooks/index.ipynb`](https://github.com/thinkingmachines/geowrangler/blob/master/notebooks/index.ipynb)) just replace the `https://` part with `https://colab.research.google.com/` and remove the `.com/`   (e.g.  [`https://colab.research.google.com/github/thinkingmachines/geowrangler/blob/master/notebooks/index.ipynb`](https://colab.research.google.com/github/thinkingmachines/geowrangler/blob/master/notebooks/index.ipynb))
-   > Note: we are in the process of automating the generation of the Run in Colab button for each page instead of having to specify it manually in the markdown of each notebook. 
+   > Note: Currently, each notebook must be edited manually to include an "Open in Colab" button.
 
    - To make the notebook runnable in Colab, there has to be some additional steps taken, such as doing a `pip install` of the `geowrangler` package. 
       * We also need to make sure to run these extra steps only in the context of running the notebook in Colab. This is done by bash test expression `[ -e /content ]` which assumes that only in the _Colab_ environment is there a root directory folder named _content_. So to add a bash command like `pip install <my-package>` in Colab, we add a `! [ -e /content] && pip install <my-package>` which checks if there is a directory `/content/` and executes the `pip install` only if it finds it.
-   > Note: we will also be cleaning up this process by providing a method that will prepare all the necessary installations to enable geowrangler to run in Colab, but it will be initially commented out (so that if the users are running it on colab, they have the option to uncomment the line and run the command)
+  
 
 ## Sample Tutorial Datasets
 
@@ -46,16 +46,15 @@ This will not only check if the tests are passing and if the code coverage is gr
 ## CI/CD Pipelines
 
 * The project also has several automated CI/CD pipelines enabled (see the `.github/workflows` folder):
-   - `pre-commit.yml` which checks if code being merged to master passes the formatting (black,isort,flake8) standards for both the module and notebook code
-   - `pytest.yml` which checks if the code being merged to master has passing unit tests and a code coverage greater than 80 percent
+   - `pytest.yaml` which checks if the code being merged to master has passing unit tests and a code coverage greater than 80 percent
    
-   - `deploy-pages-on-merge.yml` which creates the final version of the documentation and publishes it to geowrangler's documentation site ([geowrangler.thinkingmachin.es](https://geowrangler.thinkingmachin.es))
+   - `deploy.yaml` which creates the final version of the documentation and publishes it to geowrangler's documentation site ([geowrangler.thinkingmachin.es](https://geowrangler.thinkingmachin.es))
 
 ## The Documentation site
 
 * Providing good and updated documentation is a top priority for the geowrangler project and is one of the primary reasons why we adopted nbdev -- in our workflow, the same implementation notebooks that generate geowrangler's modules are also the same notebooks that generate the reference documentation. This means that all the classes, methods and parameters in geowrangler's  are easily kept in sync with the documentation. 
 
-This also has the benefit of enabling the all the tutorials and reference docs to be "executable" and (along with the Run on Colab button) significantly lowers the barrier to exploring geowrangler's modules.
+This also has the benefit of enabling the all the tutorials and reference docs to be "executable" and (along with the Open on Colab button) significantly lowers the barrier to exploring geowrangler's modules.
 
 * Since the documentation is generated from the notebooks anyway, the geowrangler project has been setup so that the generated pages are *NOT* checked into the repository (contrary to the typical nbdev project practice). Instead, the `firebase-hosting-merge` pipeline discussed above in the [CI/CD Pipelines](#cicd-pipelines) section automatically generates the documentation site. Only the files in the `docs` folders that have been overridden (e.g. `_config.yaml`, `sidebar.json` etc) are checked in to the repository. If you wish to view the documentation site locally, follow the instructions in the README section.
 
