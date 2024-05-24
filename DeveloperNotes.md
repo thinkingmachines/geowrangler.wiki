@@ -1,22 +1,20 @@
 # Developer Notes
 > Additional stuff for contributors not covered elsewhere
 
-## Poetry
+## Nbdev and Pip
 
-We use a combination of poetry and pip to maintain the package dependencies of the project. Please make sure to upgrade to the latest version of pip (at least or greater than version 22.1) to ensure support of developing geowrangler using an editable install. Follow the instructions in the [README](https://github.com/thinkingmachines/geowrangler/blob/master/README.md) and [CONTRIBUTING](https://github.com/thinkingmachines/geowrangler/blob/master/CONTRIBUTING.md) documents to setup a local development environment.
+We use a combination of nbdev and pip to maintain the package dependencies of the project. Please make sure to upgrade to the latest version of pip (at least or greater than version 22.1) to ensure support of developing geowrangler using an editable install. Follow the instructions in the [DEVELOPMENT](https://github.com/thinkingmachines/geowrangler/blob/master/DEVELOPMENT.md) and [CONTRIBUTING](https://github.com/thinkingmachines/geowrangler/blob/master/CONTRIBUTING.md) documents to setup a local development environment.
 
 ## Jupyter Notebooks
 
 One of the things that make geowrangler different from other geospatial packages (or even other projects) is its use of [nbdev](https://nbdev.fast.ai) which makes it possible to develop python packages alongside their documentation using Jupyter notebooks See the section on the [Documentation site below](#the-documentation-site). 
-
-* It also makes it possible to use notebooks as tests by running them from top to bottom. This is in addition to tests written using `pytest` located in the `tests` folder. See the section on [Notebook Tests below](#notebook-tests).
 
 * All the module code in geowrangler is built from Jupyter notebooks residing in the `notebooks` folder. However, not all notebooks in the `notebooks` folder contribute a code module for geowrangler. Some of these other notebooks are tutorials or provide an overview of the geowrangler project
    - The _implementation_ notebooks have a 'XX_<module_name>.ipynb' format, where `XX` is an arbitrary (can be repeating) number 
    - The _tutorial_ notebooks have a 'tutorial.<module-name>.ipynb' format, and are usually show in the documentation side bar under the _Tutorials_ section.
    - The _overview_ notebook name 'index.ipynb' is the notebook that becomes the overview (_index.html_) page in the documentation site.
 
-* To extract the code from _implementation_ notebooks into the module code residing the `geowrangler` folder, run `poetry run nbdev_build_lib`. If the module code is already existing, it is overwritten by the latest copy of the notebook. However, if the notebook was deleted, the module code for that deleted notebook is not automatically deleted -- it must be manually deleted. 
+* To extract the code from _implementation_ notebooks into the module code residing the `geowrangler` folder, run `nbdev_export`. If the module code is already existing, it is overwritten by the latest copy of the notebook. However, if the notebook was deleted, the module code for that deleted notebook is not automatically deleted -- it must be manually deleted. 
 
 This creates the possibility of creating module code directly (without a matching notebook) if need be (and as long as no notebook tags the same module in their `default_exp` comment) 
 
@@ -37,36 +35,11 @@ This creates the possibility of creating module code directly (without a matchin
 * Another way to encourage exploration is by providing sample datasets (usually `.geojson` files) for the tutorials. In the repository, these sample datasets are stored the `data` directory. So if we clone the repo, there is a `../data` directory (relative to the `notebooks` directory where the tutorial and implementation notebooks reside). 
    - If the notebooks were copied and loaded individually in a jupyter environment (like in Colab), the `../data` directory might not been created and the datasets may also not have been downloaded. Another check in the tutorial notebooks is added to see if the datasets in the `../data` directory have already been downloaded (and downloads them if they haven't been downloaded yet). 
 
-
-## Notebook Tests
-
-* `# no_test` and `# slow`  - are comment annotations placed on notebook cells so that we can run `nbdev_test_nbs` quickly.
-   - `no_test` cells that run code that are not part of tests -- for example, download sample data from github to your local machine.
-   - `slow` cells that run tests but are slow -- in order to run them, you have to explicitly invoke `nbdev_test_nbs --flags slow`
-
-## Code Formatting, Linting and other standards
-
-* The geowrangler project tries to maintain the highest of standards of quality, both in the documentation and project's coding standards. As such we have implemented code quality checks and formatting standards to which all contributors must adhere to:
-   - black
-   - isort
-   - flake8
-
-* These standards apply to both code in the notebooks as well as the geowrangler module code that is automatically generated from the notebooks included in the package.These standards are enforced by the use of the `pre-commit` and `nbqa` packages and ensures that any code (or notebook) must pass the standards before being allowed to be committed to the project repo.  
-   - the checking as well as the reformatting can be triggered manually by running the following command:
-   ```
-   poetry run pre-commit run -a
-   ```
-
-* However, as the geowrangler hasn't upgraded to the latest version of nbdev the project uses a [fork of the nbdev project](https://github.com/butchland/nbdev/tree/add-black-format) (maintained by one of geowrangler's maintainers) that allows it to check black formatting. 
-> Note: the [latest version of nbdev](https://nbdev.fast.ai) (released August 2022) supports black formatting out of the box and will remove the requirement to maintain the fork once the project upgrades to the latest version of nbdev.
-   - The rationale for making nbdev support black compliance is so that we can run the `nbdev_diff_nbs` command, which checks if the module code is in sync with notebook code it was sourced from and will output the diff if they are not in sync. 
-   - In the future, we might make this an automated check to make sure that the notebook code and module code are always in sync.
-
 ## Unit tests
 
 * As mentioned earlier, the geowrangler maintains a set of unit tests in the `tests` folder. We also check that our unit tests cover at least 80 percent of the module code and highly encourage the contributors to maintain it as close as possible to 100 percent code coverage. To check if the unit tests are passing and that test coverage is at least 80 percent, run the following command:
 ```
-poetry run pytest --cov --cov-config=.coveragerc --cov-fail-under=80 -n auto --cov-report=html
+pytest --cov --cov-config=.coveragerc --cov-fail-under=80 -n auto --cov-report=html
 ```
 This will not only check if the tests are passing and if the code coverage is greater than 80 percent, but will also show which lines of code have not been executed during the test run in the folder `htmlcov`.
 
