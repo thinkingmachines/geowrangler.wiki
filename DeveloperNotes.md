@@ -56,5 +56,5 @@ This will not only check if the tests are passing and if the code coverage is gr
 
 This also has the benefit of enabling the all the tutorials and reference docs to be "executable" and (along with the Open on Colab button) significantly lowers the barrier to exploring geowrangler's modules.
 
-* Since the documentation is generated from the notebooks anyway, the geowrangler project has been setup so that the generated pages are *NOT* checked into the repository (contrary to the typical nbdev project practice). Instead, the `firebase-hosting-merge` pipeline discussed above in the [CI/CD Pipelines](#cicd-pipelines) section automatically generates the documentation site. Only the files in the `docs` folders that have been overridden (e.g. `_config.yaml`, `sidebar.json` etc) are checked in to the repository. If you wish to view the documentation site locally, follow the instructions in the README section.
+* Since the documentation is generated from the notebooks anyway, the geowrangler project has been setup so that the generated pages are *NOT* checked into the repository. We have also adopted the latest version of nbdev (nbdev2) which uses quarto to generate the site.
 
