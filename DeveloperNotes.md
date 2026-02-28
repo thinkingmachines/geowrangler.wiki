@@ -14,7 +14,7 @@ One of the things that make geowrangler different from other geospatial packages
    - The _tutorial_ notebooks have a 'tutorial.<module-name>.ipynb' format, and are usually show in the documentation side bar under the _Tutorials_ section.
    - The _overview_ notebook name 'index.ipynb' is the notebook that becomes the overview (_index.html_) page in the documentation site.
 
-* To extract the code from _implementation_ notebooks into the module code residing the `geowrangler` folder, run `nbdev_export`. If the module code is already existing, it is overwritten by the latest copy of the notebook. However, if the notebook was deleted, the module code for that deleted notebook is not automatically deleted -- it must be manually deleted. 
+* To extract the code from _implementation_ notebooks into the module code residing the `geowrangler` folder, run `nbdev-export`. If the module code is already existing, it is overwritten by the latest copy of the notebook. However, if the notebook was deleted, the module code for that deleted notebook is not automatically deleted -- it must be manually deleted. 
 
 This creates the possibility of creating module code directly (without a matching notebook) if need be (and as long as no notebook tags the same module in their `default_exp` comment) 
 
@@ -56,5 +56,5 @@ This will not only check if the tests are passing and if the code coverage is gr
 
 This also has the benefit of enabling the all the tutorials and reference docs to be "executable" and (along with the Open on Colab button) significantly lowers the barrier to exploring geowrangler's modules.
 
-* Since the documentation is generated from the notebooks anyway, the geowrangler project has been setup so that the generated pages are *NOT* checked into the repository. We have also adopted the latest version of nbdev (nbdev2) which uses quarto to generate the site.
+* Since the documentation is generated from the notebooks anyway, the geowrangler project has been setup so that the generated pages are *NOT* checked into the repository. We have also adopted the latest version of nbdev (nbdev3) which uses quarto to generate the site.
 
